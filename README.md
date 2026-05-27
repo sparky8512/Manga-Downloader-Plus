@@ -77,7 +77,7 @@ As of 2026-Mar, the following websites have been confirmed to work:
 - `mangabolt.com` (some of the older `readX.com` sites now redirect here)
 - `weebcentral.com`
 - `mangaball.net`
-- `mangabuddy.com`
+- `mangak.io` (was `mangabuddy.com`)
 - `mangago.me`
 - `mangafire.to`
 

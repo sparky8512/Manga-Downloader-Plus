@@ -47,6 +47,7 @@ if(document.querySelector("span#azerty") === null){
             mangaballF();
             break;
         case "mangabuddy.com":
+        case "mangak.io":
             mangabuddyF();
             break;
         case "www.mangago.me":
