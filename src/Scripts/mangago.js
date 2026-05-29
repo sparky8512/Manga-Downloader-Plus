@@ -2,7 +2,7 @@ function mangagoF() {
     let templateFuncs = {};
 
     templateFuncs.isChapterListPage = function() {
-        return document.querySelector("table#chapter_table") !== null;
+        return document.querySelector("table.listing") !== null;
     };
 
     templateFuncs.getChapterElems = function() {
@@ -12,11 +12,11 @@ function mangagoF() {
         floatChapterList.style["font-size"] = "revert";
         floatChapterList.style.float = "revert";
 
-        return document.querySelectorAll("table#chapter_table > tbody > tr > td:nth-child(1) a");
+        return document.querySelectorAll("table.listing > tbody > tr > td:nth-child(1) a");
     };
 
     templateFuncs.insertNote = function(note) {
-        let chapterDiv = document.querySelector("table#chapter_table");
+        let chapterDiv = document.querySelector("table.listing");
         chapterDiv.parentElement.insertBefore(note, chapterDiv);
     };
 
