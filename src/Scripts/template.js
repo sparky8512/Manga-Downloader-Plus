@@ -178,8 +178,13 @@ async function templateF(funcs, groupNames=null) {
 
     // add batch download button
     function addBatchDownload(){
+        let floatDiv = document.querySelector("div#md-floatDiv-download");
+        if (floatDiv) {
+            floatDiv.remove();
+        }
+
         // add the floatDiv to document body
-        let floatDiv = document.createElement("div");
+        floatDiv = document.createElement("div");
         floatDiv.id = "md-floatDiv-download";
         floatDiv.classList.add("md-float-modal", "md-float-modal-download");
         let floatDivContent = document.createElement("div");
@@ -365,7 +370,12 @@ async function templateF(funcs, groupNames=null) {
 
     // add permissions error dialog
     function addErrorDialog() {
-        let floatDiv = document.createElement("div");
+        let floatDiv = document.querySelector("div#md-floatDiv-error");
+        if (floatDiv) {
+            floatDiv.remove();
+        }
+
+        floatDiv = document.createElement("div");
         floatDiv.id = "md-floatDiv-error";
         floatDiv.classList.add("md-float-modal", "md-float-modal-error");
         document.body.appendChild(floatDiv);

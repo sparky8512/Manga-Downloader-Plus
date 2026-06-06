@@ -16,18 +16,46 @@ function mangabuddyF() {
         let rows = chapterList.querySelectorAll('a[data-chapter-row="true"]');
         const observer = new MutationObserver((records) => {
             let newRows = [];
+            let clearList = false;
             for (record of records) {
                 record.addedNodes.forEach((elem) => {
                     if (elem.matches('a[data-chapter-row="true"]')) {
                         newRows.push(elem);
+                        observer.observe(elem, { attributes: true, attributeFilter: ["href"] });
                     }
                 });
+
+                record.removedNodes.forEach((elem) => {
+                    if (elem.matches('a[data-chapter-row="true"]')) {
+                        clearList = true;
+                        if ("copyDiv" in elem) {
+                            elem.copyDiv.remove();
+                            delete elem.copyDiv;
+                        }
+                    }
+                });
+
+                if (record.attributeName == "href") {
+                    record.target.style.removeProperty("display");
+                    newRows.push(record.target);
+                    clearList = true;
+                    if ("copyDiv" in record.target) {
+                        record.target.copyDiv.remove();
+                        delete record.target.copyDiv;
+                    }
+                }
             }
-            if (newRows) {
-                addRowsCallback(newRows);
+
+            if (newRows || clearList) {
+                addRowsCallback(newRows, clearList);
             }
         });
         observer.observe(chapterList, { childList: true });
+
+        for (row of rows) {
+            observer.observe(row, { attributes: true, attributeFilter: ["href"] });
+        }
+
         return rows;
     };
 
@@ -41,11 +69,16 @@ function mangabuddyF() {
         zipButton.classList.add("md-download-button");
 
         let link = elem.href;
-        let title = elem.querySelector("div:nth-child(2) > div:nth-child(1)").textContent;
+        let title = elem.querySelector("div:nth-child(1) > div:nth-child(1)").textContent;
 
         let div = document.createElement("div");
         elem.after(div);
-        div.append(elem, pdfButton, zipButton);
+        div.append(elem.cloneNode(true), pdfButton, zipButton);
+
+        // moving the anchor element causes problems when navigating away,
+        // so make a copy and hide the original
+        elem.style.display = "none";
+        elem.copyDiv = div;
 
         return [link, title];
     };
@@ -67,4 +100,24 @@ function mangabuddyF() {
     };
 
     templateF(templateFuncs);
+
+    // reload on navigation to/from chapter list page
+    const nextDiv = document.querySelector("div#__next");
+    if (nextDiv) {
+        const observer = new MutationObserver((records) => {
+            let nav = false;
+            for (record of records) {
+                record.addedNodes.forEach((elem) => {
+                    if (elem.matches("div.bg-bg")) {
+                        nav = true;
+                    }
+                });
+            }
+
+            if (nav) {
+                templateF(templateFuncs);
+            }
+        });
+        observer.observe(nextDiv, { childList: true });
+    }
 }
