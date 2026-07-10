@@ -46,7 +46,6 @@ As of 2026-Mar, the following websites have been confirmed to work:
 - `mangakiss.org`
 - `toonily.com`
 - `manhuaplus.com`
-- `toonclash.com` (Manga Clash)
 - `manhuaus.com`
 - `mangakakalot.gg` (was `mangakakalot.com`)
 - `manganato.gg`
@@ -79,11 +78,11 @@ As of 2026-Mar, the following websites have been confirmed to work:
 - `mangaball.net`
 - `mangak.io` (was `mangabuddy.com`)
 - `mangago.me`
-- `mangafire.to`
 
 The following were previously supported but are currently broken:
 - `kiryuu.org` (also `kiryuu.id`; new site format has its own download button, so unlikely to fix)
 - `klz9.com` (formerly `kissaway.net` and `klmanga.com`; format has changed)
+- `mangafire.to` (format has changed)
 
 The following previously supported websites appear to be permanently offline:
 
@@ -121,3 +120,4 @@ The following previously supported websites appear to be permanently offline:
 - `manga4life.com` (closed in favor of new site `weebcentral.com`)
 - `readundead.com` (Undead Unluck)
 - `sailmg.com` (MangaSail, `mangasaki.com` redirected here at one point, too)
+- `toonclash.com` (Manga Clash)
