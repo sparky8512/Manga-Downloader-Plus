@@ -2,7 +2,7 @@ function webtoonsF() {
     let templateFuncs = {};
 
     templateFuncs.isChapterListPage = function() {
-        return document.querySelector("div.detail_lst") !== null;
+        return document.querySelector("div.detail_list_area") !== null;
     };
 
     templateFuncs.getChapterElems = function() {
@@ -10,12 +10,12 @@ function webtoonsF() {
         let batchButton = document.querySelector("button#md-batch-download-button");
         batchButton.classList.add("md-download-button");
 
-        return document.querySelectorAll("div.detail_lst > ul#_listUl > li");
+        return document.querySelectorAll("div.detail_list_area > ul#_listUl > li");
     };
 
     templateFuncs.insertNote = function(note) {
-        let detailList = document.querySelector("div.detail_lst > ul#_listUl").parentNode;
-        let chapterList = document.querySelector("div.detail_lst > ul#_listUl");
+        let detailList = document.querySelector("div.detail_list_area > ul#_listUl").parentNode;
+        let chapterList = document.querySelector("div.detail_list_area > ul#_listUl");
         detailList.insertBefore(note,chapterList);
     };
 
