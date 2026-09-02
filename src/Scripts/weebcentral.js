@@ -51,25 +51,21 @@ function weebcentralF() {
     };
 
     templateFuncs.getChapterImageUrls = function(chapterUrl, buttonGroup, reportProgress) {
-        return fetchText(chapterUrl, window.location.href).then((text) => {
+        let imgListUrl = new URL(chapterUrl + "/images", window.location);
+        imgListUrl.search = "?is_prev=False&reading_style=long_strip&current_page=1";
+
+        return fetchText(imgListUrl.href, chapterUrl).then((text) => {
             // convert text to html DOM
             let parser = new DOMParser();
-            let doc = parser.parseFromString(text, "text/html");
+            let imgList = parser.parseFromString(text, "text/html");
+            let imgs = imgList.querySelectorAll("section > img");
 
-            let imgListUrl = new URL(doc.getElementById("last-chapter-top").nextElementSibling.getAttribute("hx-get"));
-            imgListUrl.search = "?is_prev=False&current_page=1&reading_style=long_strip";
+            let chapImgs = [];
+            for(let img of imgs){
+                chapImgs.push(img.src);
+            }
 
-            return fetchText(imgListUrl.href, chapterUrl).then((imgListText) => {
-                let imgList = parser.parseFromString(imgListText, "text/html");
-                let imgs = imgList.querySelectorAll("section > img");
-
-                let chapImgs = [];
-                for(let img of imgs){
-                    chapImgs.push(img.src);
-                }
-
-                return chapImgs;
-            });
+            return chapImgs;
         });
     };
 
