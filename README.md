@@ -41,9 +41,8 @@ If you don't want to deal with this, you can toggle on access to all websites in
 
 # Supported Websites
 
-As of 2026-Mar, the following websites have been confirmed to work:
+As of 2026-Sep, the following websites have been confirmed to work:
 
-- `mangakiss.org`
 - `toonily.com`
 - `manhuaplus.com`
 - `manhuaus.com`
@@ -53,15 +52,14 @@ As of 2026-Mar, the following websites have been confirmed to work:
 - `readberserk.com`
 - `webtoons.com`
 - `mangatown.com`
-- `readhaikyuu.com`
+- `readhaikyuu.com` (redirects to `mangabolt.com`)
 - `readsnk.com` (Shingeki no Kyojin)
-- `readblackclover.com`
 - `readonepiece.com`
-- `readmha.com` (My Hero Academia)
+- `readmha.com` (My Hero Academia; redirects to `mangabolt.com`)
 - `readjujutsukaisen.com`
 - `readchainsawman.com`
-- `demonslayermanga.com`
-- `readnaruto.com`
+- `demonslayermanga.com` (redirects to `mangabolt.com`)
+- `readnaruto.com` (redirects to `mangabolt.com`)
 - `tokyoghoulre.com`
 - `readfairytail.com`
 - `readkingdom.com`
@@ -70,7 +68,7 @@ As of 2026-Mar, the following websites have been confirmed to work:
 - `readkagurabachimanga.com`
 - `readichithewitch.com`
 - `bluelockread.com`
-- `readjojos.com`
+- `readjojos.com` (redirects to `mangabolt.com`)
 - `readsakadays.com`
 - `fanfox.net` (Manga Fox)
 - `mangabolt.com` (some of the older `readX.com` sites now redirect here)
@@ -83,6 +81,7 @@ As of 2026-Mar, the following websites have been confirmed to work:
 The following were previously supported but are currently broken:
 - `kiryuu.org` (also `kiryuu.id`; new site format has its own download button, so unlikely to fix)
 - `klz9.com` (formerly `kissaway.net` and `klmanga.com`; format has changed)
+- `mangakiss.org` (status unknown, site was down at time of testing)
 
 The following previously supported websites appear to be permanently offline:
 
@@ -121,3 +120,4 @@ The following previously supported websites appear to be permanently offline:
 - `readundead.com` (Undead Unluck)
 - `sailmg.com` (MangaSail, `mangasaki.com` redirected here at one point, too)
 - `toonclash.com` (Manga Clash)
+- `readblackclover.com` (domain expired, try `mangabolt.com` instead)
