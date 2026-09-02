@@ -9,11 +9,12 @@
 
     XMLHttpRequest.prototype.origOpen = XMLHttpRequest.prototype.open;
     XMLHttpRequest.prototype.open = function(method, url, ...args) {
-        if (new URL(url, window.location).pathname.match(/^\/ajax\/read\/(chapter|volume)\//)) {
+        const urlObj = new URL(url, window.location);
+        if (urlObj.pathname.match(/^\/api\/(chapters|volumes)\//)) {
             const message = {
                 ident: "7d093b4b-ad4c-4790-b0bf-3063fd4c8f67",
                 cmd: "done",
-                result: url
+                result: urlObj.href
             };
             window.parent.postMessage(message, parentOrigin);
             window.stop();

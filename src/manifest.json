@@ -171,7 +171,8 @@
 		"css": ["Styles/md-style.css"]
 	}, {
 		"matches": [
-			"*://mangafire.to/read/*"
+			"*://mangafire.to/title/*/chapter/*" ,
+			"*://mangafire.to/title/*/volume/*"
 		],
 		"js": ["Scripts/mangafire_subframe.js"],
 		"run_at": "document_start",

@@ -8,6 +8,11 @@ const DEFAULT_RATE_LIMIT = { min: 500, rand: 150 };
 
 // must be called and completed before any function that uses options
 async function initOptions() {
+    if (rateLimitParams !== undefined) {
+        // already initialized
+        return;
+    }
+
     browser.storage.local.onChanged.addListener(optionsChanged);
 
     return browser.storage.local.get({

@@ -1,48 +1,50 @@
 function mangafireF() {
     let templateFuncs = {};
 
+    let isChapterList = false;
+
     templateFuncs.isChapterListPage = function() {
-        return document.querySelector("div.list-body") !== null;
+        isChapterList = document.querySelector("div.title-detail__list") !== null;
+        return isChapterList;
     };
 
     templateFuncs.getChapterElems = function(addRowsCallback) {
         // this is just a convenient place to do this
-        let batchSpan = document.querySelector("button#md-batch-download-button").parentElement;
-        batchSpan.style.position = "absolute";
-        batchSpan.style.bottom = "100%";
+        const batchButton = document.querySelector("button#md-batch-download-button");
+        batchButton.classList.add("md-download-button");
 
-        let removedList = false;
         const observer = new MutationObserver((records) => {
-            let addList = null;
+            let addList = [];
+            let removedList = false;
+
             for (record of records) {
                 record.addedNodes.forEach((node) => {
                     if (node.nodeType === Node.ELEMENT_NODE &&
-                        node.classList.contains("scroll-sm")) {
-                        addList = node.querySelectorAll("li.item > a,div.item > a");
+                        node.classList.contains("title-detail__row")) {
+                        const link = node.querySelector("a.title-detail__row-link");
+                        if (link) {
+                            addList.push(link);
+                        }
                     }
                 });
                 record.removedNodes.forEach((node) => {
                     if (node.nodeType === Node.ELEMENT_NODE &&
-                        node.classList.contains("scroll-sm")) {
+                        node.classList.contains("title-detail__row")) {
                         removedList = true;
                     }
                 });
             }
-            if (addList) {
-                // this logic achieves the following: reset the list on first
-                // tab change, just add on the one after that
-                addRowsCallback(addList, !removedList);
+            if (addList || removedList) {
+                addRowsCallback(addList, removedList);
             }
         });
-        document.querySelectorAll("div.list-body").forEach((elem) => {
-            observer.observe(elem, { childList: true });
-        });
+        observer.observe(document.querySelector("div.title-detail__list"), { childList: true });
 
-        return document.querySelectorAll("li.item > a,div.item > a");
+        return document.querySelectorAll("a.title-detail__row-link");
     };
 
     templateFuncs.insertNote = function(note) {
-        let chapterDiv = document.querySelector("section.m-list");
+        let chapterDiv = (document.querySelector("div.title-detail__list"));
         chapterDiv.parentElement.insertBefore(note, chapterDiv);
     };
 
@@ -51,10 +53,9 @@ function mangafireF() {
         zipButton.classList.add("md-download-button");
 
         let link = elem.href;
-        let title = elem.querySelector("span").textContent.trim().replace(/:$/, "");
+        let title = elem.innerText.trim().replaceAll(/\s+/g, " ");
 
-        elem.parentElement.appendChild(pdfButton);
-        elem.parentElement.appendChild(zipButton);
+        elem.before(pdfButton, zipButton);
 
         return [link, title];
     };
@@ -117,20 +118,27 @@ function mangafireF() {
         return getImageListUrl(chapterUrl).then((url) => {
             reportProgress(0.5);
             return fetchText(url, chapterUrl).then((text) => {
-                let data = JSON.parse(text);
+                const parsed = JSON.parse(text);
                 let chapImgs = [];
-                for (const image of data.result.images) {
-                    if (image[2] === 0) {
-                        chapImgs.push(image[0]);
-                    }
+                for (const page of parsed.data.pages) {
+                    chapImgs.push(page.url);
                 }
-                if (chapImgs || !data.result.images) {
-                    return chapImgs;
-                }
-                throw "Scrambled images not supported";
+                return chapImgs;
             });
         });
     };
 
     templateF(templateFuncs);
+
+    // handle both deferred loading of the chapter list element and navigation
+    // to chapter list page from non-chapter-list page
+    const rootElem = document.querySelector("div#app-root");
+    if (rootElem) {
+        const observer = new MutationObserver(() => {
+            if (isChapterList != (document.querySelector("div.title-detail__list") !== null)) {
+                templateF(templateFuncs);
+            }
+        });
+        observer.observe(rootElem, { childList: true, subtree: true });
+    }
 }
